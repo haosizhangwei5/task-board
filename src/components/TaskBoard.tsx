@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import type { Task } from '../types/task'
+import useLocalStorage from '../hooks/useLocalStorage'
 import TaskInput from './TaskInput'
 import TaskItem from './TaskItem'
 
 const TaskBoard = () => {
-  const [tasks, setTasks] = useState<Task[]>([])
+  const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', [])
 
   const addTask = (text: string) => {
     setTasks((prev) => [
